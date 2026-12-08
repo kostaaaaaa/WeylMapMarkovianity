@@ -1,0 +1,5 @@
+d=2: {'channels': 3, 'neg': 3, 'below': 3, 'boundary_strict': 0, 'boundary_tight': 0, 'above': 0, 'mismatch': 0}
+d=3: {'channels': 32, 'neg': 32, 'below': 32, 'boundary_strict': 0, 'boundary_tight': 0, 'above': 0, 'mismatch': 0}
+d=4: {'channels': 696, 'neg': 552, 'below': 456, 'boundary_strict': 96, 'boundary_tight': 96, 'above': 48, 'mismatch': 0}
+d=5: {'channels': 600, 'neg': 600, 'below': 600, 'boundary_strict': 0, 'boundary_tight': 0, 'above': 0, 'mismatch': 0}
+d=6: {'channels': 16245, 'neg': 14770, 'below': 11674, 'boundary_strict': 3096, 'boundary_tight': 978, 'above': 497, 'mismatch': 0}

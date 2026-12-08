@@ -1,0 +1,552 @@
+\documentclass[aps,pra,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns,arrows.meta,calc}
+\usepackage[colorlinks=true]{hyperref}
+
+% Warm palette: ember red to amber orange.
+\definecolor{ember}{HTML}{B3261E}
+\definecolor{rust}{HTML}{7A2214}
+\definecolor{flame}{HTML}{D9480F}
+\definecolor{amber}{HTML}{F08C00}
+\definecolor{apricot}{HTML}{FFC078}
+\definecolor{peach}{HTML}{FFE8CC}
+\definecolor{sand}{HTML}{FFF6EC}
+\definecolor{ash}{HTML}{5C4A42}
+
+\hypersetup{linkcolor=ember,citecolor=flame,urlcolor=rust}
+
+\newtheoremstyle{warm}{4pt}{4pt}{\itshape}{}{\bfseries\color{ember}}{.}{0.5em}{}
+\theoremstyle{warm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\tcbset{
+  warmbox/.style={enhanced, breakable, colback=sand, colframe=flame, boxrule=0.6pt,
+    arc=1.5pt, left=4pt, right=4pt, top=3pt, bottom=3pt,
+    fonttitle=\bfseries\small, coltitle=white, colbacktitle=ember},
+}
+\newtcolorbox{leanbox}[1][]{warmbox, unbreakable, title={Lean}, #1}
+\newtcolorbox{questionbox}[1][]{enhanced, breakable, colback=peach, colframe=amber,
+  boxrule=0.6pt, arc=1.5pt, left=4pt, right=4pt, top=3pt, bottom=3pt, #1}
+
+\lstdefinelanguage{lean}{
+  morekeywords={theorem,def,noncomputable,abbrev,variable,section,end,namespace,open,
+    by,fun,if,then,else,let,have,show,from,example,structure,where,omit,in},
+  sensitive=true,
+  morecomment=[l]{--},
+  morestring=[b]",
+}
+\lstset{
+  language=lean,
+  basicstyle=\ttfamily\scriptsize\color{ash},
+  keywordstyle=\bfseries\color{ember},
+  commentstyle=\itshape\color{flame},
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  breakindent=1.2em,
+  frame=none,
+  aboveskip=2pt,
+  belowskip=2pt,
+  extendedchars=true,
+  inputencoding=utf8,
+  literate=
+    {ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1
+    {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {¬}{{$\neg$}}1 {≤}{{$\le$}}1 {≥}{{$\ge$}}1
+    {↔}{{$\leftrightarrow$}}1 {→}{{$\to$}}1 {↦}{{$\mapsto$}}1 {≠}{{$\neq$}}1
+    {⊓}{{$\sqcap$}}1 {⊥}{{$\bot$}}1 {∑}{{$\sum$}}1 {∈}{{$\in$}}1 {∉}{{$\notin$}}1
+    {α}{{$\alpha$}}1 {γ}{{$\gamma$}}1 {ℓ}{{$\ell$}}1 {ω}{{$\omega$}}1 {∘}{{$\circ$}}1
+    {↪}{{$\hookrightarrow$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {·}{{$\cdot$}}1
+    {ℰ}{{$\mathcal{E}$}}1 {≃}{{$\simeq$}}1 {⁻¹}{{$^{-1}$}}1 {²}{{$^2$}}1,
+}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\Sint}{S_{\mathrm{int}}}
+\newcommand{\lean}[1]{\texttt{\color{rust}#1}}
+\newcommand{\checkmarkwarm}{\textcolor{flame}{\ensuremath{\blacktriangleright}}}
+
+\begin{document}
+
+\title{Open questions around \emph{Convexity and non-Markovianity of Weyl maps}:\\
+a dephasing phase diagram, an overlap budget, and complete MUB mixtures}
+
+\author{Dean Fountas}
+\affiliation{Companion to the Lean formalization of arXiv:2605.23852v1}
+\date{\today}
+
+\begin{abstract}
+We revisit the Lean formalization of Xu and Jagadish's study of convex mixtures of Weyl maps and
+take up the questions it leaves open. Three results are new and fully machine checked. First,
+the Weyl dephasing maps with $p(t)=r(1-e^{-ct})$ admit an exact phase diagram with three regimes:
+Markovian, eternally non-Markovian, and an intermediate regime, non-Markovian but not eternally
+so, that the paper does not see. Second, the repaired Theorem~2 is far from sharp. We give an
+exact formula for the initial rates, reduce eternal non-Markovianity to the uncovered channels,
+and prove a quantitative \emph{overlap budget} criterion. An exhaustive search over $d\le 6$
+finds that, with its boundary refinement, it coincides with eternal non-Markovianity on all 970
+uniform families and on all 17\,576 uncovered channels. Third, in every prime dimension a uniform mixture of $N$ isotropic
+semigroups is eternally non-Markovian for $N\le p$ and Markovian for $N=p+1$, with nothing in
+between. The four-way qutrit example of the paper becomes one instance of this law. All
+statements compile against Mathlib with no \texttt{sorry} and only the standard axioms.
+\end{abstract}
+
+\maketitle
+
+\section{Where the formalization stood}
+
+The base project (\lean{Papers/arxiv\_2605\_23852}) formalizes Sections II to V and Appendices A
+to F of the preprint on concrete $\mathrm{Matrix}(\Z_d,\Z_d,\mathbb{C})$ superoperators. It also
+records four discrepancies: Lemma~3 fails at $\ell=2$, Theorem~2 needs an extra orthogonality
+hypothesis (with a $d=4$ counterexample), and there are a phase in $U_{kl}^\dagger$ and an
+exponent in Remark~6. Repairing those left several questions visible but unanswered.
+
+\begin{questionbox}
+\textbf{Q-A.} Lemma~3 lists sufficient conditions for eternal non-Markovianity (ENM) of
+Weyl dephasing maps. What happens in the remaining cases? Is the even, supercritical regime
+$r>1/2$ Markovian or merely not eternal?\\[2pt]
+\textbf{Q-B.} The repaired Theorem~2 asks for an uncovered channel orthogonal to the dual overlap
+set $\Sint$. How far is this from necessary, and what is the right quantitative condition?\\[2pt]
+\textbf{Q-C.} The qutrit four-way uniform mixture is Markovian (Section V). Is this an accident
+of $d=3$, and where exactly does ENM stop as $N$ grows?
+\end{questionbox}
+
+Everything below lives in a standalone Lake project, \lean{open-questions/}, which depends on the
+base project by path and adds four modules (Table~\ref{tab:modules}).
+
+\section{Setting}
+
+For weights $p:\Z_d^2\to\R$ the Weyl map $\E(\rho)=\sum_u p_u U_u\rho U_u^\dagger$ acts
+diagonally on the Weyl basis, $\E(U_v)=\lambda_v U_v$ with
+$\lambda_v=\sum_u\omega^{u\wedge v}p_u$. Along a differentiable trajectory the generator has
+eigenvalues $\mu_v=\dot\lambda_v/\lambda_v$, and the time-local GKLS rates are the symplectic
+Fourier transform
+\begin{equation}
+  \gamma_\alpha(t)=\frac{1}{d^2}\sum_{v}\omega^{-\alpha\wedge v}\mu_v(t).
+\end{equation}
+Following the formalization, a family is \emph{Weyl-Markovian} if $\gamma_\alpha(t)\ge0$ for all
+$\alpha\neq0$ and $t\ge0$. It is \emph{non-Markovian} (NM) if some $\gamma_\alpha(t)<0$ with
+$t>0$, and \emph{eternally non-Markovian} (ENM) if one channel has $\gamma_\alpha(0)=0$ and
+$\gamma_\alpha(t)<0$ for all $t>0$. ENM implies NM, which excludes Markovianity.
+
+For a family $G_1,\dots,G_N$ of subgroups of order $K$ with weights $x_k$, the semigroup mixture
+has $\tilde\lambda_u=X_u+(1-X_u)e^{-ct}$ with $X_u=\sum_k x_k\mathbb{1}[u\in G_k^\perp]$. The
+rate function
+\begin{equation}
+  f(y)=\frac{cy}{y+(1-y)e^{-ct}}
+\end{equation}
+gives $\mu_u=-c+f(X_u)$. The overlap gap
+$M(u,t)=\sum_k f(x_k)\mathbb{1}[u\in G_k^\perp]-f(X_u)\ge0$ vanishes off
+$\Sint=\bigcup_{i\ne j}G_i^\perp\cap G_j^\perp$. For an uncovered channel the base project proves
+\begin{equation}\label{eq:uncovered}
+  d^2\gamma_\alpha=\Bigl(c-\sum_k f(x_k)\Bigr)
+  -\!\!\sum_{u\in\Sint\setminus0}\!\!\operatorname{Re}\omega^{-\alpha\wedge u}\,M(u,t).
+\end{equation}
+
+\section{Q-A: the dephasing phase diagram}
+
+Let $u\ne0$ have cyclic order $\ell=d/\gcd(i,j,d)$ and set $p(t)=r(1-e^{-ct})$ with $0<r\le1$,
+$c>0$. On $\langle u\rangle$ the rates are
+\begin{equation}\label{eq:deph}
+  \gamma_{yu}=\frac{\dot p\,(-p)^{y-1}(1-p)^{\ell-1-y}}{(1-p)^\ell-(-p)^\ell},
+  \qquad 1\le y<\ell,
+\end{equation}
+and they vanish off $\langle u\rangle$.
+
+\begin{theorem}[Phase diagram]\label{thm:phase}
+Exactly one of the following holds.
+\begin{enumerate}
+\item Markovian $\iff \ell=2$ and $r\le 1/2$.
+\item ENM $\iff \ell\ge3$ and ($\ell$ odd or $r\le1/2$).
+\item NM but not ENM $\iff \ell$ even and $r>1/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Idea]
+Two observations close the gap left by Lemma~3. For any $\ell\ge3$ and $0<p<1/2$ the channel
+$2u$ has a negative rate in \eqref{eq:deph}: the numerator carries one factor $-p$ and the
+denominator is positive because $|(-p)^\ell|<(1-p)^\ell$. Since $p(t)$ starts at $0$ we may take
+$t_0=\log(4/3)/c$, where $p=r/4$. For $\ell=2$ the only rate is $\dot p/(1-2p)$, which turns
+negative once $p(t)$ crosses $1/2$; this happens at
+$t_1=\log\bigl(4r/(2r-1)\bigr)/c$ when $r>1/2$. Combined with the base project's
+\lean{lem\_ENM\_Weyl\_dephasing\_repaired}, \lean{isWeylMarkovian\_of\_cyclicOrder\_eq\_two} and
+\lean{not\_ENM\_of\_even\_cyclicOrder\_of\_half\_lt}, this gives the three equivalences.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.62cm,y=3.0cm,font=\scriptsize]
+  \fill[peach] (1.5,0) rectangle (2.5,0.5);
+  \foreach \l in {3,5,7,9} { \fill[ember!85] (\l-0.5,0) rectangle (\l+0.5,1); }
+  \foreach \l in {4,6,8,10} {
+    \fill[ember!85] (\l-0.5,0) rectangle (\l+0.5,0.5);
+    \fill[amber!80] (\l-0.5,0.5) rectangle (\l+0.5,1);
+  }
+  \fill[amber!80] (1.5,0.5) rectangle (2.5,1);
+  \draw[rust,thick] (1.5,0) rectangle (10.5,1);
+  \draw[rust,dashed] (1.5,0.5) -- (10.5,0.5);
+  \foreach \l in {2,...,10} { \node[below] at (\l,0) {$\l$}; }
+  \node[below=10pt] at (6,0) {cyclic order $\ell$};
+  \foreach \r in {0,0.5,1} { \node[left] at (1.5,\r) {$\r$}; }
+  \node[rotate=90] at (0.55,0.5) {amplitude $r$};
+  \node[rust] at (2,0.25) {M};
+  \node[white] at (3,0.75) {\textbf{ENM}};
+  \node[rust] at (2,0.75) {I};
+  \node[rust] at (6,0.75) {I};
+  \node[white] at (6,0.25) {\textbf{ENM}};
+\end{tikzpicture}
+\caption{Phase diagram of Theorem~\ref{thm:phase}. M: Weyl-Markovian. ENM: eternally
+non-Markovian. I: intermediate, some rate is negative but no single channel stays negative for
+all $t>0$. Dashed line: $r=1/2$. For even $\ell$ and $r>1/2$ the map becomes non-invertible
+at the finite time where $p(t)=1/2$.}
+\label{fig:phase}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.96\columnwidth, height=4.2cm, xlabel={$ct$}, ylabel={$\gamma/c$},
+  ymin=-1.2, ymax=1.2, xmin=0, xmax=3, axis lines=left, tick label style={font=\scriptsize},
+  label style={font=\small}, legend style={font=\scriptsize, draw=none, fill=none,
+  at={(0.98,0.98)}, anchor=north east}, unbounded coords=jump]
+  \addplot[very thick, ember] table[x=t, y=gamma2u, restrict y to domain=-1.5:1.5]
+    {../data/dephasing.dat};
+  \addplot[very thick, amber, dashed] table[x=t, y=gammau, restrict y to domain=-1.5:1.5]
+    {../data/dephasing.dat};
+  \addplot[thin, ash] coordinates {(0,0) (3,0)};
+  \legend{$\gamma_{2u}$, $\gamma_{u}$}
+\end{axis}
+\end{tikzpicture}
+\caption{Intermediate regime, $\ell=4$ and $r=0.9$. The rate on $2u$ is negative until the map
+passes through the non-invertible point $p(t)=1/2$ (at $ct=\log(9/4)$, where both rates
+diverge), and the rate on $u$ is negative afterwards. The map is NM at every time, yet no
+channel stays negative throughout, so it is not ENM.}
+\label{fig:deph}
+\end{figure}
+
+\begin{leanbox}[title={Lean: \texttt{WeylOpen/DephasingClassification.lean}}]
+\begin{lstlisting}
+theorem dephasing_ENM_iff (hu : u ≠ 0) (hr0 : 0 < r)
+    (hr1 : r ≤ 1) (hc : 0 < c) :
+  IsWeylEternallyNonMarkovian d (dephasingFamily d u r c) ↔
+    3 ≤ cyclicOrder d u ∧
+      (Odd (cyclicOrder d u) ∨ r ≤ 1 / 2)
+
+theorem dephasing_intermediate_iff ... :
+  (IsWeylNonMarkovian d (dephasingFamily d u r c) ∧
+    ¬ IsWeylEternallyNonMarkovian d (dephasingFamily d u r c))
+  ↔ Even (cyclicOrder d u) ∧ 1 / 2 < r
+\end{lstlisting}
+\end{leanbox}
+
+\begin{corollary}[Theorem~1, strengthened]
+If $|G|\ge3$, every dephasing constituent $\E_u^p$, $u\in G\setminus0$, of the isotropic
+semigroup is non-Markovian, not only the odd-order ones. A Markovian semigroup is therefore a
+convex combination of maps that are \emph{all} non-Markovian, and eternally so exactly on the
+odd orders (\lean{theorem1\_every\_constituent\_nonMarkovian}).
+\end{corollary}
+
+\section{Q-B: sharpening Theorem 2}
+
+\subsection{Initial rates and reduction to uncovered channels}
+
+\begin{proposition}\label{prop:init}
+For nonnegative normalized weights and every $\alpha\ne0$,
+\begin{equation}
+  \gamma_\alpha(0)=\frac{c}{K}\sum_{j:\,\alpha\in G_j}x_j .
+\end{equation}
+\end{proposition}
+
+At $t=0$ the rate function is linear, $f(y)=cy$, so every overlap gap vanishes, and
+$|G_j^\perp|=d^2/K$ collapses the covered formula. Covered channels therefore start strictly
+positive when the weights are positive, which gives
+
+\begin{corollary}\label{cor:reduce}
+A mixture with $x_k>0$ is ENM iff some uncovered $\alpha\ne0$ has $\gamma_\alpha(t)<0$ for all
+$t>0$. The condition $\gamma_\alpha(0)=0$ is automatic there (\lean{mix\_ENM\_iff}).
+\end{corollary}
+
+\subsection{A first relaxation}
+
+In \eqref{eq:uncovered} only the sign of $\operatorname{Re}\omega^{-\alpha\wedge u}$ matters for
+the argument of Theorem~2. Orthogonality ($\operatorname{Re}=1$) can be replaced by
+$\operatorname{Re}\omega^{-\alpha\wedge u}\ge0$ on $\Sint$, for arbitrary positive weights
+(\lean{theorem2\_of\_nonneg\_phase}). In the survey below ($d\le6$) this relaxation never
+certifies a family that orthogonality misses, so on its own it is a small gain.
+
+\subsection{The overlap budget}
+
+The real gain comes from bounding $M$ quantitatively. The rate function is concave in $y$, and
+its gap above the chord from $a$ to $1$ has the closed form
+\begin{equation}\label{eq:chord}
+  f(y)-\chi_a(y)
+  =\frac{c\,e(1-e)(y-a)(1-y)}{(y+(1-y)e)(a+(1-a)e)}
+\end{equation}
+with $e=e^{-ct}$ and $\chi_a(y)=f(a)+\frac{y-a}{1-a}\bigl(c-f(a)\bigr)$ the chord
+(\lean{rateAuxFunc\_sub\_chord}). For uniform weights $x_k=1/N$ write
+$F=f(1/N)$, $D=NF-c>0$ and let $m_u$ count the duals containing $u$. Evaluating
+\eqref{eq:chord} at $a=1/N$, $y=m_u/N$ gives
+\begin{equation}
+  0\le M(u,t)\le\frac{m_u-1}{N-1}\,D,
+\end{equation}
+with strict inequality when $2\le m_u<N$.
+
+\begin{definition}
+The \emph{overlap budget} of an uncovered channel is
+\begin{equation*}
+  B_\alpha=\sum_{u\in\Sint\setminus0}\max\bigl(0,-\operatorname{Re}\omega^{-\alpha\wedge u}\bigr)
+  \,(m_u-1).
+\end{equation*}
+It has \emph{slack} if some $u$ with $\operatorname{Re}\omega^{-\alpha\wedge u}<0$ has $m_u<N$.
+\end{definition}
+
+\begin{theorem}[Budget criterion]\label{thm:budget}
+A uniform mixture of $N\ge2$ isotropic semigroups of order $K\ge2$ is ENM as soon as some
+uncovered $\alpha\ne0$ has $B_\alpha<N-1$, or $B_\alpha= N-1$ with slack.
+\end{theorem}
+
+Inserting the bound into \eqref{eq:uncovered} gives
+$d^2\gamma_\alpha\le -D\,(1-B_\alpha/(N-1))$, with strict inequality under slack. An orthogonal
+channel has $B_\alpha=0$, so Theorem~\ref{thm:budget} contains the uniform case of the repaired
+Theorem~2 (\lean{overlapBudget\_eq\_zero\_of\_orth}).
+
+\begin{leanbox}[title={Lean: \texttt{WeylOpen/Theorem2Sharp.lean}}]
+\begin{lstlisting}
+theorem theorem2_budget_general
+    (G : Fin N → AddSubgroup (PhaseSpace d)) (hK : 2 ≤ K)
+    (hcard : ∀ k, Nat.card (G k) = K) (hN : 2 ≤ N)
+    (hc : 0 < c) (hα : α ≠ 0) (hunc : ∀ k, α ∉ G k)
+    (hbudget : overlapBudget d N G α < N - 1 ∨
+      (overlapBudget d N G α ≤ N - 1 ∧
+        BudgetSlack d N G α)) :
+  IsWeylEternallyNonMarkovian d
+    (mixWeights d K N G (fun _ ↦ 1 / (N : ℝ)) c)
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{How sharp is it? An exhaustive search}
+
+\begin{table}[t]
+\caption{Uniform mixtures with $2\le N\le4$ and $N(K-1)<d^2-1$, all families of distinct
+order-$K$ subgroups. ``orth'': hypothesis of the repaired Theorem~2. ``budget'':
+Theorem~\ref{thm:budget}. ENM decided numerically from the Fourier formula, independently of
+the closed forms. Every non-ENM family is Markovian.}
+\label{tab:survey}
+\centering\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$d$ & $K$ & $N$ & families & orth & budget & ENM \\
+\midrule
+4 & 4 & 3 & 35 & 20 & \textbf{32} & 32 \\
+4 & 4 & 4 & 35 & 3 & \textbf{35} & 35 \\
+6 & 6 & 3 & 220 & 144 & \textbf{216} & 216 \\
+6 & 6 & 4 & 495 & 96 & \textbf{492} & 492 \\
+\midrule
+\multicolumn{3}{@{}l}{all $d\le6$} & 970 & 445 & \textbf{957} & 957 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:survey} summarises a brute-force survey (\lean{scripts/explore\_mixtures.py}).
+The orthogonality hypothesis certifies fewer than half of the ENM families. The budget
+criterion certifies all of them. Channel by channel (\lean{scripts/channel\_survey.py}), the
+sign of $\gamma_\alpha$ over $t\in(0,12]$ matches ``$B_\alpha<N-1$, or $B_\alpha=N-1$ with
+slack'' on all 17\,576 uncovered channels for $d\le 6$, with no exception.
+
+The paper's counterexample sits exactly on the boundary. There $\Sint\setminus0=\{(2,0)\}$ lies
+in all three duals ($m=N=3$) and every uncovered channel sees phase $-1$, so $B_\alpha=2=N-1$
+with no slack. The chord bound is then an equality and the rate is identically zero
+(Fig.~\ref{fig:d4}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.96\columnwidth, height=4.4cm, xlabel={$ct$}, ylabel={$\gamma_\alpha/c$},
+  xmin=0, xmax=6, ymin=-0.135, ymax=0.01, axis lines=left,
+  tick label style={font=\scriptsize}, label style={font=\small},
+  yticklabel style={/pgf/number format/fixed}, scaled y ticks=false,
+  legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.85,
+  text opacity=1, at={(0.98,0.52)}, anchor=east}, legend cell align=left]
+  \addplot[very thick, apricot] table[x=t, y=counter] {../data/rates_d4.dat};
+  \addplot[very thick, flame, dashed] table[x=t, y=boundary] {../data/rates_d4.dat};
+  \addplot[very thick, ember] table[x=t, y=budgetone] {../data/rates_d4.dat};
+  \legend{{counterexample, $B=N-1$, no slack},
+          {channel $(1,0)$, $B=N-1$ with slack},
+          {channel $(1,3)$, $B=1$}}
+\end{axis}
+\end{tikzpicture}
+\caption{Uncovered rates in $d=4$, $K=4$, $N=3$. The paper's counterexample (identically zero)
+against the family $\langle(1,1)\rangle,\langle(0,1)\rangle,\langle(2,0),(0,2)\rangle$, which
+violates orthogonality yet is ENM. Its channel $(1,0)$ is on the boundary with slack and decays
+to zero from below. Channel $(1,3)$ has budget one.}
+\label{fig:d4}
+\end{figure}
+
+\begin{conjecture}[Budget law]\label{conj:budget}
+For uniform mixtures an uncovered channel is eternally negative iff $B_\alpha<N-1$, or
+$B_\alpha=N-1$ with slack. Moreover every uniform mixture is either ENM or Markovian.
+\end{conjecture}
+
+Both parts hold on the whole survey: 957 families are ENM and the remaining 13 are Markovian.
+
+The ``if'' direction is Theorem~\ref{thm:budget}. The converse needs a lower bound on $M$ that
+matches the chord bound as $t\to\infty$, together with control of the channels whose phases are
+positive. Both look within reach but are not yet formalized.
+
+\section{Q-C: where ENM stops in prime dimension}
+
+\begin{theorem}[Spread mixtures]\label{thm:spread}
+Let $|G_k|=K\ge2$, suppose the duals meet pairwise trivially, every $\alpha\ne0$ lies in some
+$G_k$, and $N\le d^2/K+1$. Then the uniform mixture is Weyl-Markovian for every $c\ge0$.
+\end{theorem}
+
+With $\Sint=\{0\}$ the overlap term disappears. A covered channel then satisfies
+$d^2\gamma_\alpha\ge c-(N-d^2/K)F\ge c-F\ge0$, using $0\le F\le c$. When each nonzero
+$\alpha$ lies in exactly one $G_k$ the first inequality is an equality. Since $F\to c$ as
+$t\to\infty$, the threshold is then sharp: for $N>d^2/K+1$ the rate becomes negative.
+
+In prime dimension any two distinct subgroups of order $p$ meet trivially, and so do their
+duals. Counting nonzero points gives $N(p-1)\le p^2-1$, so $N\le p+1$, with equality iff the
+family covers $\Z_p^2\setminus0$. Combining with the base project's
+\lean{theorem2\_of\_prime\_dim} gives:
+
+\begin{theorem}[Prime classification]\label{thm:prime}
+Let $p$ be prime and $G_1,\dots,G_N$ distinct subgroups of $\Z_p^2$ of order $p$, $N\ge2$,
+with uniform weights and $c>0$. Then $N\le p+1$, and
+\begin{align*}
+  \text{ENM} &\iff N\le p, &
+  \text{Markovian} &\iff N=p+1 .
+\end{align*}
+\end{theorem}
+
+The case $N=p+1$ is realised by the lines of $\F_p^2$ (\lean{primeLine}), that is, a complete set
+of mutually unbiased bases. For $p=2$ this is the classic statement that mixing the three Pauli
+semigroups uniformly is Markovian. For $p=3$ it is the four-way qutrit example of Section V,
+now derived rather than computed. On the complete mixture all rates are equal,
+$\gamma=(c-F)/p^2$, positive but tending to zero (Fig.~\ref{fig:mub}). Removing a single line
+produces eternal non-Markovianity.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.96\columnwidth, height=4.4cm, xlabel={$ct$}, ylabel={$\gamma/c$},
+  xmin=0, xmax=6, axis lines=left, tick label style={font=\scriptsize},
+  label style={font=\small}, yticklabel style={/pgf/number format/fixed},
+  legend style={font=\scriptsize, draw=none, fill=none, at={(0.98,0.98)},
+  anchor=north east}, legend cell align=left, legend columns=2]
+  \addplot[thick, ember] table[x=t, y=full2] {../data/mub_prime.dat};
+  \addplot[thick, ember, dashed, forget plot] table[x=t, y=part2] {../data/mub_prime.dat};
+  \addplot[thick, flame] table[x=t, y=full3] {../data/mub_prime.dat};
+  \addplot[thick, flame, dashed, forget plot] table[x=t, y=part3] {../data/mub_prime.dat};
+  \addplot[thick, amber] table[x=t, y=full5] {../data/mub_prime.dat};
+  \addplot[thick, amber, dashed, forget plot] table[x=t, y=part5] {../data/mub_prime.dat};
+  \addplot[thick, apricot] table[x=t, y=full7] {../data/mub_prime.dat};
+  \addplot[thick, apricot, dashed, forget plot] table[x=t, y=part7] {../data/mub_prime.dat};
+  \legend{$p=2$, $p=3$, $p=5$, $p=7$}
+\end{axis}
+\end{tikzpicture}
+\caption{Solid: the common rate of the complete MUB mixture ($N=p+1$), positive and decaying.
+Dashed: the uncovered rate of the $p$-way mixture, negative for all $t>0$.}
+\label{fig:mub}
+\end{figure}
+
+\begin{leanbox}[title={Lean: \texttt{WeylOpen/PrimeMixtures.lean}}]
+\begin{lstlisting}
+theorem prime_mixture_classification (hp : p.Prime)
+    (G : Fin N → AddSubgroup (PhaseSpace p))
+    (hinj : Function.Injective G)
+    (hcard : ∀ k, Nat.card (G k) = p) (hN : 2 ≤ N)
+    (hc : 0 < c) :
+  N ≤ p + 1 ∧
+  (IsWeylEternallyNonMarkovian p (mixWeights p p N G
+      (fun _ ↦ 1 / (N : ℝ)) c) ↔ N ≤ p) ∧
+  (IsWeylMarkovian p (mixWeights p p N G
+      (fun _ ↦ 1 / (N : ℝ)) c) ↔ N = p + 1)
+\end{lstlisting}
+\end{leanbox}
+
+\section{Status and next iteration}
+
+\begin{table}[t]
+\caption{New Lean modules. All build with zero errors and zero warnings; the 15 headline
+theorems depend only on \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.}
+\label{tab:modules}
+\centering\scriptsize
+\begin{tabular}{@{}p{0.34\columnwidth}p{0.6\columnwidth}@{}}
+\toprule
+Module & Main declarations \tabularnewline
+\midrule
+\raggedright\lean{Dephasing\-Classification} & \raggedright \lean{dephasing\_isWeylMarkovian\_iff},
+  \lean{dephasing\_ENM\_iff}, \lean{dephasing\_intermediate\_iff}, \lean{dephasing\_trichotomy},
+  \lean{theorem1\_every\_constituent\_nonMarkovian} \tabularnewline
+\raggedright\lean{Theorem2Sharp} & \raggedright \lean{decayRate\_mixWeights\_initial}, \lean{mix\_ENM\_iff},
+  \lean{theorem2\_of\_nonneg\_phase}, \lean{rateAuxFunc\_sub\_chord},
+  \lean{theorem2\_budget\_general}, \lean{overlapBudget\_eq\_zero\_of\_orth} \tabularnewline
+\raggedright\lean{PrimeMixtures} & \raggedright \lean{card\_le\_and\_cover\_of\_pairwise\_bot},
+  \lean{mix\_markovian\_of\_spread}, \lean{prime\_mixture\_classification},
+  \lean{primeLine}, \lean{completeMUB\_isWeylMarkovian}, \lean{partialMUB\_ENM} \tabularnewline
+\raggedright\lean{Examples} & \raggedright Pauli and qutrit MUB mixtures, an intermediate $d=4$
+  dephasing map \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph*{Done.}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item[\checkmarkwarm] Q-A closed: exact Markovian, ENM and intermediate regions for Weyl
+  dephasing maps, plus the strengthened Theorem~1.
+\item[\checkmarkwarm] Q-B: initial-rate formula, reduction of ENM to uncovered channels,
+  nonnegative-phase relaxation, and the budget criterion with its boundary case, all proved.
+  Exhaustive numerics up to $d=6$ support the converse.
+\item[\checkmarkwarm] Q-C closed in prime dimension. Uniform mixtures switch from ENM to
+  Markovian exactly at $N=p+1$, realised by an explicit complete MUB family. Spread families in
+  any dimension are handled by Theorem~\ref{thm:spread}.
+\end{itemize}
+
+\paragraph*{Not done.}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item The converse of the budget criterion (Conjecture~\ref{conj:budget}) and the
+  ENM-or-Markovian dichotomy for uniform mixtures are supported numerically only.
+\item Non-uniform weights: Theorem~\ref{thm:budget} uses $x_k=1/N$. The nonnegative-phase
+  relaxation is the only general-weight improvement proved.
+\item The sharpness of $N\le d^2/K+1$ in Theorem~\ref{thm:spread} (failure above the threshold
+  for exact partitions) is argued above but not formalized.
+\item Composite dimensions: no classification analogous to Theorem~\ref{thm:prime}.
+\end{itemize}
+
+\paragraph*{Next iteration.}
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item Prove the converse budget bound. Show $M(u,t)\ge\frac{m_u-1}{N-1}D-o(D)$ as
+  $t\to\infty$, then conclude that a channel without slack and $B_\alpha\ge N-1$ is eventually
+  nonnegative.
+\item Formalize the threshold failure: for spread families with $N>d^2/K+1$ exhibit $t$ with
+  $\gamma_\alpha(t)<0$, using $F\to c$.
+\item Extend the budget to arbitrary weights. Bound $M(u,t)$ by comparing $f$ with its secant
+  through the smallest weight in $\{k: u\in G_k^\perp\}$, and let the budget weigh each
+  overlap point by those weights instead of $m_u-1$.
+\item Prime powers $d=p^k$: count order-$d$ subgroups via Lemma~2 and decide when the
+  Lagrangian spreads of $\Z_{p^k}^2$ give Markovian complete mixtures.
+\item Push the survey past $d=6$, $N\le4$ with a compiled search.
+\end{enumerate}
+
+\paragraph*{Reproducing.} See \lean{open-questions/README.md}.
+
+\end{document}

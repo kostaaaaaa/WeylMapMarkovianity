@@ -1,0 +1,16 @@
+name = "weyl-open-questions"
+defaultTargets = ["WeylOpen"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+warn.sorry = true
+
+[[require]]
+name = "arxiv-2605-23852"
+path = ".."
+
+[[lean_lib]]
+name = "WeylOpen"
