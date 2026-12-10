@@ -1,0 +1,14 @@
+A. d=8, K=4, N=3, G = <(2,2)>, <(0,2)>, <(4,0),(0,4)>
+   |S_int \ 0| = 11
+   alpha = (2, 6): sigma_m = {2: '0', 3: '3'}, Phi(e) = 1 + sigma_3 + sigma_2/(2 + e)
+     budget B = 4  (N - 1 = 2),  signed budget P = 6
+     Phi(0) = 4, Phi(1/2) = 4, Phi(1) = 4
+     Phi > 0 on (0,1) (Sturm, exact): True
+   alpha = (2, 0): sigma_m = {2: '-8', 3: '3'}, Phi(e) = 1 + sigma_3 + sigma_2/(2 + e)
+     budget B = 8  (N - 1 = 2),  signed budget P = -2
+     Phi(0) = 0, Phi(1/2) = 4/5, Phi(1) = 4/3
+     Phi > 0 on (0,1) (Sturm, exact): True
+B. d=6, all 12 Lagrangian subgroups, uniform weights
+   uncovered nonzero channels: 0
+   channel (0,1): n = 1, at e = 1/15:  d^2 gamma / c = -92/663 = -0.138763
+both certificates verified

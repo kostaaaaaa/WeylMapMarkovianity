@@ -1,0 +1,9 @@
+.lake/
+doc/*.aux
+doc/*.log
+doc/*.out
+doc/*.fls
+doc/*.fdb_latexmk
+doc/*Notes.bib
+doc/build.log
+scripts/__pycache__/

@@ -1,0 +1,7 @@
+d' = 4, s = 2, N = 3: largest deviation so far 2.36e-16
+d' = 4, s = 3, N = 3: largest deviation so far 2.71e-16
+d' = 3, s = 2, N = 3: largest deviation so far 2.71e-16
+d' = 2, s = 3, N = 3: largest deviation so far 2.71e-16
+d' = 3, s = 2, N = 2: largest deviation so far 2.71e-16
+d' = 4, s = 2, N = 4: largest deviation so far 3.89e-16
+d' = 2, s = 5, N = 3: largest deviation so far 3.89e-16

@@ -7,6 +7,8 @@ rates_d4.dat     uncovered rates for d = 4, K = 4, N = 3 mixtures: any channel o
 mub_prime.dat    the common rate (c - f(1/(p+1)))/p^2 of the complete MUB mixture, p = 2, 3, 5, 7,
                  next to the uncovered rate of the p-way mixture, which is negative.
 dephasing.dat    the rate on channel 2u for l = 4 and r = 0.9 (intermediate regime).
+lagrangian_d6.dat  rates of the uniform mixture of all 12 Lagrangian subgroups of Z_6 x Z_6, one
+                 channel of each order (6, 3, 2).
 """
 import math
 import os
@@ -90,6 +92,28 @@ def main():
             g2 = dp * (-p) ** 1 * (1 - p) ** (l - 3) / den
             g1 = dp * (1 - p) ** (l - 2) / den
             fh.write(f"{t:.4f} {g2:.6e} {g1:.6e}\n")
+
+    extra(np.linspace(0.0, 6.0, 241))
+
+
+def lagrangians(d):
+    out = []
+    for a in range(1, d + 1):
+        if d % a == 0:
+            for b in range(d // a):
+                out.append(span([(a % d, b), (0, d // a)], d))
+    return out
+
+
+def extra(ts):
+    d = 6
+    fam = lagrangians(d)
+    assert len(fam) == 12
+    g, covered = rates(d, fam, ts)
+    with open(os.path.join(OUT, "lagrangian_d6.dat"), "w") as fh:
+        fh.write("t ord6 ord3 ord2\n")
+        for i, t in enumerate(ts):
+            fh.write(f"{t:.4f} {g[(0, 1)][i]:.6e} {g[(0, 2)][i]:.6e} {g[(0, 3)][i]:.6e}\n")
 
 
 if __name__ == "__main__":

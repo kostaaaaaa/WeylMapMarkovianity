@@ -1,0 +1,16 @@
+d=  4 (least prime 2): all   7 -> Markovian    cyclic   6 -> Markovian    drop-one {'ENM': 6, 'Markovian': 1}
+d=  6 (least prime 2): all  12 -> NM, not ENM  cyclic  12 -> NM, not ENM  drop-one {'ENM': 12}
+d=  8 (least prime 2): all  15 -> Markovian    cyclic  12 -> Markovian    drop-one {'ENM': 12, 'Markovian': 3}
+d=  9 (least prime 3): all  13 -> Markovian    cyclic  12 -> Markovian    drop-one {'ENM': 12, 'Markovian': 1}
+d= 10 (least prime 2): all  18 -> NM, not ENM  cyclic  18 -> NM, not ENM  drop-one {'ENM': 18}
+d= 12 (least prime 2): all  28 -> NM, not ENM  cyclic  24 -> NM, not ENM  drop-one {'ENM': 24, 'NM, not ENM': 4}
+d= 14 (least prime 2): all  24 -> NM, not ENM  cyclic  24 -> NM, not ENM  drop-one {'ENM': 24}
+d= 15 (least prime 3): all  24 -> NM, not ENM  cyclic  24 -> NM, not ENM  drop-one {'ENM': 24}
+d= 16 (least prime 2): all  31 -> Markovian    cyclic  24 -> Markovian    drop-one {'ENM': 24, 'NM, not ENM': 6, 'Markovian': 1}
+d= 18 (least prime 2): all  39 -> NM, not ENM  cyclic  36 -> NM, not ENM  drop-one {'ENM': 36, 'NM, not ENM': 3}
+d= 20 (least prime 2): all  42 -> NM, not ENM  cyclic  36 -> NM, not ENM  drop-one {'ENM': 36, 'NM, not ENM': 6}
+d= 21 (least prime 3): all  32 -> NM, not ENM  cyclic  32 -> NM, not ENM  drop-one {'ENM': 32}
+d= 25 (least prime 5): all  31 -> Markovian    cyclic  30 -> Markovian    drop-one {'ENM': 30, 'Markovian': 1}
+d= 27 (least prime 3): all  40 -> Markovian    cyclic  36 -> Markovian    drop-one {'ENM': 36, 'Markovian': 4}
+d= 32 (least prime 2): all  63 -> Markovian    cyclic  48 -> Markovian    drop-one {'ENM': 48, 'NM, not ENM': 12, 'Markovian': 3}
+d= 49 (least prime 7): all  57 -> Markovian    cyclic  56 -> Markovian    drop-one {'ENM': 56, 'Markovian': 1}
